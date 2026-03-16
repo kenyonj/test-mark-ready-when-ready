@@ -16,14 +16,9 @@ concurrency:
 
 jobs:
   mark-ready:
-    name: Mark as ready after successful checks
     runs-on: ubuntu-latest
-    if: |
-      contains(github.event.pull_request.labels.*.name, 'Mark Ready When Ready') &&
-      github.event.pull_request.draft == true
     steps:
-      - name: Mark ready when ready
-        uses: kenyonj/mark-ready-when-ready@v1
+      - uses: kenyonj/mark-ready-when-ready@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           pause-seconds: "10"
